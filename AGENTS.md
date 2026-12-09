@@ -1,6 +1,6 @@
 # Relyon Core: run npx @relyon/store-kit@latest init first
 
-Before building, ask the user: 'Do you want to (1) accept card payments in your own app — no Relyon product catalog or shopping pages; (2) also list products so AI shopping agents can find and buy them; or (3) also have Relyon's kit build the shopping pages for you?' Don't choose for them. Then follow the matching quickstart.
+If the request already chooses an integration (for example “use Relyon Core”), name that choice and proceed: “use Relyon Core” selects path (3). Do not repeat a question the request answered. Otherwise, before building, ask the user: 'Do you want to (1) accept card payments in your own app — no Relyon product catalog or shopping pages; (2) also list products so AI shopping agents can find and buy them; or (3) also have Relyon's kit build the shopping pages for you?' Don't choose for them. Then follow the matching quickstart.
 
 For (1), payments only, follow https://core.getrelyon.com/docs/payments-quickstart.
 For (2) and (3), follow the flow below.
@@ -12,7 +12,7 @@ is how a coding agent works with the merchant's Relyon account and dashboard. It
 building and Test never wait for it. It is required for a complete setup and for Live.
 Builders without it keep using the prompt blocks.
 
-1) Nudge the user to connect: OAuth through Relyon sign-in, or a connection key on hosts without OAuth.
+1) Only when no live Relyon Setup MCP connection exists, nudge the user to connect: OAuth through Relyon sign-in, or a connection key on hosts without OAuth. With a live connection, do not ask again: call `get_instructions` or `get_status` first, then proceed with the choice already stated.
 2) Once connected, check Test and Live status with `get_status`.
 3) Build, or carry on building.
 4) Afterwards, pull `get_ranked_fixes` and `get_instructions`; update the kit if `get_instructions` says it is behind, apply the fixes and re-run `npx @relyon/store-kit doctor`.
@@ -30,9 +30,7 @@ sign-in window is short). Headless agents need one interactive login (`/mcp` or 
 command); if the browser cannot reach localhost, paste the address the browser ended on back into
 the client where it supports that, or use a connection key. After a timeout, run the same login again.
 
-Ask the owner anything the store brief leaves open (shop name, products, shipping, tax, policies)
-before inventing placeholders; send answers through the Relyon Setup MCP when connected and replace
-marked placeholders once answers exist.
+Keep owner-only return/support and other merchant facts as explicit pending placeholders while building. Never invent merchant facts or product names. Ask the owner only for the missing facts; send confirmed answers through the Relyon Setup MCP when connected, replace marked placeholders, and repeat unresolved owner to-dos in the final hand-over. Pending owner facts do not block local work.
 Owner answers: ask the owner the verbatim questions, submit only confirmed answers (`answer_owner_questions` when connected); Test applies directly, Live waits for owner confirmation in the dashboard.
 
 In the app's project directory:
@@ -78,7 +76,7 @@ Agents never approve Live; after staff approval they activate it only at the mer
 
 ## Secure setup
 
-The kit dependency is pinned to `@relyon/store-kit@0.1.61`.
+The kit dependency is pinned to `@relyon/store-kit@0.1.63`.
 For unpublished validation install the local tarball, then run its installed
 bin with `init --skip-install`; do not resolve `@latest` from the registry.
 Package managers may suppress lifecycle output or disable scripts: init still

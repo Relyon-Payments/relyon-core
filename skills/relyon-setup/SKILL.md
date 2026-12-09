@@ -6,7 +6,7 @@ description: Shopping pages · install the optional kit on your Express, Next.js
 # Relyon setup
 
 <!-- BEGIN relyon-store-first-rules (generated from the shared rules source; edit it there) -->
-Before building, ask the user: 'Do you want to (1) accept card payments in your own app — no Relyon product catalog or shopping pages; (2) also list products so AI shopping agents can find and buy them; or (3) also have Relyon's kit build the shopping pages for you?' Don't choose for them. Then follow the matching quickstart.
+If the request already chooses an integration (for example “use Relyon Core”), name that choice and proceed: “use Relyon Core” selects path (3). Do not repeat a question the request answered. Otherwise, before building, ask the user: 'Do you want to (1) accept card payments in your own app — no Relyon product catalog or shopping pages; (2) also list products so AI shopping agents can find and buy them; or (3) also have Relyon's kit build the shopping pages for you?' Don't choose for them. Then follow the matching quickstart.
 
 ## Choose the integration before applying kit guidance
 
@@ -27,7 +27,7 @@ is how a coding agent works with the merchant's Relyon account and dashboard. It
 building and Test never wait for it. It is required for a complete setup and for Live.
 Builders without it keep using the prompt blocks.
 
-1) Nudge the user to connect: OAuth through Relyon sign-in, or a connection key on hosts without OAuth.
+1) Only when no live Relyon Setup MCP connection exists, nudge the user to connect: OAuth through Relyon sign-in, or a connection key on hosts without OAuth. With a live connection, do not ask again: call `get_instructions` or `get_status` first, then proceed with the choice already stated.
 2) Once connected, check Test and Live status with `get_status`.
 3) Build, or carry on building.
 4) Afterwards, pull `get_ranked_fixes` and `get_instructions`; update the kit if `get_instructions` says it is behind, apply the fixes and re-run `npx @relyon/store-kit doctor`.
@@ -83,7 +83,7 @@ do not guess a latest version. Respect package-age holds without changing settin
 
 These seven kit rules are identical in every Relyon skill. They apply only to the shopping-pages integration, never to payments-only apps.
 
-1. Install `@relyon/store-kit@0.1.61` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
+1. Install `@relyon/store-kit@0.1.63` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
 2. Catalog, cart and pricing stay in the app: the app owns `listProducts`, `getProduct`, `priceCart` and `createOrder`. Relyon never prices a cart. It charges exactly the final amount the store sends.
 3. Checkout runs on the store's own domain. The only Relyon element in the shopper's browser is the card fields component. Card numbers never touch the app's code, server or logs.
 4. The app calls Relyon only from its server, and only for payment, agent verification, fraud and limits, and recording.
@@ -264,7 +264,7 @@ at or above the app), the kit belongs in the package that runs the store's
 server, never the workspace root. Run `init` from the project root: when the
 workspace has exactly one server package it installs there; otherwise it
 skips the install and prints the exact command to run, such as
-`pnpm --filter <server package> add --save-exact @relyon/store-kit@0.1.61`.
+`pnpm --filter <server package> add --save-exact @relyon/store-kit@0.1.63`.
 It still copies the skills to the project root. Running `init` inside the
 server package installs into that package.
 
@@ -643,7 +643,7 @@ copied kit source. From the app's project root in a terminal:
 git clone --depth 1 https://github.com/relyon-payments/relyon-core.git /tmp/relyon-core
 mkdir -p .agents/skills
 cp -R /tmp/relyon-core/skills/* .agents/skills/
-npm install @relyon/store-kit@0.1.61
+npm install @relyon/store-kit@0.1.63
 ```
 
 In channels without a repository URL in the clone command, set
@@ -659,7 +659,7 @@ example also needs `npm install express@5`; the Postgres example needs
 put browser `checkout.js` in `public/checkout.js`, and run `node main.js`.
 Serve the app's real product images at the URLs in its catalog.
 
-Add the dependency with the project's package manager: `npm install @relyon/store-kit@0.1.61`
+Add the dependency with the project's package manager: `npm install @relyon/store-kit@0.1.63`
 (or the pnpm/yarn/bun equivalent, with the same pinned version). This is the intended install path. If the
 registry can't find the package, stop and tell the merchant. Don't recreate the
 kit by hand, copy its source into the app, or call Relyon's agent routes

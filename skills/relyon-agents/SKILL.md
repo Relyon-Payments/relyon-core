@@ -6,7 +6,7 @@ description: Serve AI shopping agents on the store's own domain with @relyon/sto
 # Relyon agents
 
 <!-- BEGIN relyon-store-first-rules (generated from the shared rules source; edit it there) -->
-Before building, ask the user: 'Do you want to (1) accept card payments in your own app — no Relyon product catalog or shopping pages; (2) also list products so AI shopping agents can find and buy them; or (3) also have Relyon's kit build the shopping pages for you?' Don't choose for them. Then follow the matching quickstart.
+If the request already chooses an integration (for example “use Relyon Core”), name that choice and proceed: “use Relyon Core” selects path (3). Do not repeat a question the request answered. Otherwise, before building, ask the user: 'Do you want to (1) accept card payments in your own app — no Relyon product catalog or shopping pages; (2) also list products so AI shopping agents can find and buy them; or (3) also have Relyon's kit build the shopping pages for you?' Don't choose for them. Then follow the matching quickstart.
 
 ## Choose the integration before applying kit guidance
 
@@ -27,7 +27,7 @@ is how a coding agent works with the merchant's Relyon account and dashboard. It
 building and Test never wait for it. It is required for a complete setup and for Live.
 Builders without it keep using the prompt blocks.
 
-1) Nudge the user to connect: OAuth through Relyon sign-in, or a connection key on hosts without OAuth.
+1) Only when no live Relyon Setup MCP connection exists, nudge the user to connect: OAuth through Relyon sign-in, or a connection key on hosts without OAuth. With a live connection, do not ask again: call `get_instructions` or `get_status` first, then proceed with the choice already stated.
 2) Once connected, check Test and Live status with `get_status`.
 3) Build, or carry on building.
 4) Afterwards, pull `get_ranked_fixes` and `get_instructions`; update the kit if `get_instructions` says it is behind, apply the fixes and re-run `npx @relyon/store-kit doctor`.
@@ -83,7 +83,7 @@ do not guess a latest version. Respect package-age holds without changing settin
 
 These seven kit rules are identical in every Relyon skill. They apply only to the shopping-pages integration, never to payments-only apps.
 
-1. Install `@relyon/store-kit@0.1.61` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
+1. Install `@relyon/store-kit@0.1.63` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
 2. Catalog, cart and pricing stay in the app: the app owns `listProducts`, `getProduct`, `priceCart` and `createOrder`. Relyon never prices a cart. It charges exactly the final amount the store sends.
 3. Checkout runs on the store's own domain. The only Relyon element in the shopper's browser is the card fields component. Card numbers never touch the app's code, server or logs.
 4. The app calls Relyon only from its server, and only for payment, agent verification, fraud and limits, and recording.
@@ -278,8 +278,10 @@ Rules are read with `getAgentRules`, cached and refreshed every
    npx @relyon/store-kit webhook
    ```
 
-   It registers `<STORE_PUBLIC_URL>/relyon/webhooks` for the
-   `agent_rules.updated` event, idempotently: a second run reuses the active
+   It registers `<STORE_PUBLIC_URL>/relyon/webhooks` for
+   `agent_rules.updated` and Relyon's maintenance notices
+   (`readiness.changed`, `kit.release_available`, `instructions.updated`;
+   the kit answers them `200` and logs one line each), idempotently: a second run reuses the active
    endpoint and never registers a duplicate, replaying the original
    registration to recover the one-time secret (a Test registration replays
    for its key without expiry). With `RELYON_API_KEY` from the environment,
@@ -295,11 +297,14 @@ Rules are read with `getAgentRules`, cached and refreshed every
    Live works the same way once Relyon staff approved it: the store's Live key
    in the host's environment settings, a public https store URL, no file.
    If a Live key leaks: revoke it, then run the webhook command with `--rotate` using the replacement key.
+   An endpoint registered by an older kit (`agent_rules.updated` only) keeps
+   its events on a normal run, and the command says so: Relyon adds events to
+   an existing endpoint only with a new signing secret, so `--rotate` adds them.
 
    The request body it sends, for reference:
 
    ```json
-   { "url": "https://shop.example.com/relyon/webhooks", "events": ["agent_rules.updated"] }
+   { "url": "https://shop.example.com/relyon/webhooks", "events": ["agent_rules.updated", "readiness.changed", "kit.release_available", "instructions.updated"] }
    ```
 
 2. The command never prints the endpoint's secret. Only local file-key

@@ -23,7 +23,7 @@ custom domain the owner has not bought yet goes to the owner.
 Relyon Setup MCP (https://core.getrelyon.com/docs/mcp): not a gate for building or Test; needed for
 a complete setup and Live. Start summary: until it is connected, say "Connect to Relyon to see your dashboard and keep this store updated."
 Once connected: `get_status`, build, then `get_ranked_fixes` and `get_instructions`, apply, re-run the doctor.
-Ask the owner what the store brief leaves open (shop name, products, shipping, tax, policies) before inventing placeholders.
+Keep owner-only return/support and other merchant facts as explicit pending placeholders while building. Never invent merchant facts or product names. Ask the owner only for the missing facts and repeat unresolved owner to-dos in the final hand-over; pending owner facts do not block local work.
 
 ## 1. Init first
 
@@ -33,7 +33,7 @@ In the app's project directory:
 npx @relyon/store-kit@latest init
 ```
 
-Read `relyon/QUICKSTART.md`. Init installs kit `0.1.61` and references.
+Read `relyon/QUICKSTART.md`. Init installs kit `0.1.63` and references.
 Linked skills are in `.agents/skills/` or `.cursor/skills/` (Claude Code:
 `.claude/skills/`); look in both before concluding a skill is missing.
 `init --store "your idea"` saves merchant data, not instructions; `--help` lists
@@ -57,7 +57,7 @@ tell the merchant. `RELYON_AUTO_TEST_KEY=true` and `--auto-test-key` are
 accepted for scripts and change nothing.
 
 Plain npm install? Still run init first; scripts/output may be disabled.
-Reproducible dependency: `npm install @relyon/store-kit@0.1.61`.
+Reproducible dependency: `npm install @relyon/store-kit@0.1.63`.
 Unpublished validation: install the local tarball, then run
 `./node_modules/.bin/store-kit init --skip-install`, never `@latest`.
 Workspaces: follow init's server-package command.
