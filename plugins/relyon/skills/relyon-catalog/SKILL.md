@@ -83,7 +83,7 @@ do not guess a latest version. Respect package-age holds without changing settin
 
 These seven kit rules are identical in every Relyon skill. They apply only to the shopping-pages integration, never to payments-only apps.
 
-1. Install `@relyon/store-kit@0.1.63` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
+1. Install `@relyon/store-kit@0.2.0` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
 2. Catalog, cart and pricing stay in the app: the app owns `listProducts`, `getProduct`, `priceCart` and `createOrder`. Relyon never prices a cart. It charges exactly the final amount the store sends.
 3. Checkout runs on the store's own domain. The only Relyon element in the shopper's browser is the card fields component. Card numbers never touch the app's code, server or logs.
 4. The app calls Relyon only from its server, and only for payment, agent verification, fraud and limits, and recording.
@@ -128,6 +128,22 @@ skipped instead of filling gaps. Read the store idea in
 stock, images and supplier facts from merchant data or the shared Test defaults.
 Never use a Test default as a verified supplier fact. Run the
 importer again whenever the data changes; nothing needs to be sent to Relyon.
+
+## Google Merchant trust facts
+
+Always ask the merchant for the real legal name, address, support contact, shipping
+origin/estimates, return destination/window/fees and proof each compare-at price was
+genuinely charged for 30 days. Never invent facts, policies, price history or reviews.
+
+Publish substantive shipping, returns, privacy and terms on the verified origin, with
+footer links. Disclose identity, returns and shipping costs before purchase. Before Live
+Google review, remove test/dummy/sample products from pages, feeds, sitemaps and APIs.
+Server HTML and Product JSON-LD must match the catalog's price, currency and availability,
+not JavaScript-only placeholders.
+
+Follow the `google_trust` and `google_account_issues` results from `npx @relyon/store-kit
+doctor --live`; do not copy its heuristics or edit storefront text automatically. The
+merchant fixes Merchant Center account issues and reconnects Google if access is denied.
 
 ## The app owns the catalog
 

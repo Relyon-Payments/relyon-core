@@ -80,7 +80,7 @@ do not guess a latest version. Respect package-age holds without changing settin
 
 These seven kit rules are identical in every Relyon skill. They apply only to the shopping-pages integration, never to payments-only apps.
 
-1. Install `@relyon/store-kit@0.1.63` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
+1. Install `@relyon/store-kit@0.2.0` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
 2. Catalog, cart and pricing stay in the app: the app owns `listProducts`, `getProduct`, `priceCart` and `createOrder`. Relyon never prices a cart. It charges exactly the final amount the store sends.
 3. Checkout runs on the store's own domain. The only Relyon element in the shopper's browser is the card fields component. Card numbers never touch the app's code, server or logs.
 4. The app calls Relyon only from its server, and only for payment, agent verification, fraud and limits, and recording.
@@ -112,7 +112,7 @@ Read this first. It says what of the Relyon skill below works on Lovable.
   domain. Lovable's hosting serves the app's pages and can't run the kit's
   handlers on the store's domain paths.
 - **Works in functions (untested on Lovable so far):** creating the kit with
-  `npm:@relyon/store-kit@0.1.63`, `priceCart` and `createOrder` reading the app's
+  `npm:@relyon/store-kit@0.2.0`, `priceCart` and `createOrder` reading the app's
   Supabase tables, `kit.syncCatalog`, `kit.cardFields`, `kit.createPayment`
   and `kit.reportFulfillment`. Use the two checkout functions in the
   "Checkout on a builder platform" section.
@@ -649,6 +649,19 @@ object as well as a `Request`. Show `landing.inputs` (variant lines carry their
 `options`) and put the checkout marker `data-relyon-cart-items` on the page:
 see `references/checkout-page.md`.
 
+## Google Merchant trust facts
+
+Before Google Live checkout, ask the merchant for real legal identity, postal/support
+details, shipping origin/timing/costs, return destination/window/fees and proof each
+reference price was charged for 30 days. Never invent facts or generate reviews. Publish
+substantive shipping, returns, privacy and terms on the verified origin with footer links;
+disclose identity and charges before payment and remove test/dummy/sample products.
+Server-rendered pages and JSON-LD must match feed/checkout price, currency and availability.
+
+Follow Core's `google_trust` and `google_account_issues` from `npx @relyon/store-kit doctor
+--live`; do not duplicate heuristics or edit storefront copy. The merchant resolves account
+issues in Merchant Center and reconnects if access is denied, not treats them as clean.
+
 ## Never
 
 - Never take a price, total or discount from the browser or from an agent
@@ -741,7 +754,7 @@ export function createCheckoutFunctions(kit, { priceCart, checkouts, readCart })
 ```
 
 Each platform function creates the kit once per instance (as `relyon-setup`
-shows, with `npm:@relyon/store-kit@0.1.63`), awaits `kit.start()`, and answers with
+shows, with `npm:@relyon/store-kit@0.2.0`), awaits `kit.start()`, and answers with
 `session`, `pay` or `confirm`. A scheduled function calls `reconcile`. The page:
 
 - calls `checkout-session` with the order reference it saved last (if any).
