@@ -1,0 +1,26 @@
+{
+  "name": "relyon",
+  "owner": {
+    "name": "Relyon"
+  },
+  "metadata": {
+    "description": "Relyon Core: skills and the remote Core MCP server."
+  },
+  "plugins": [
+    {
+      "name": "relyon",
+      "source": ".",
+      "description": "Relyon skills for coding agents: store-first payments and agent commerce with @relyon/store-kit on the app's own server.",
+      "version": "0.1.124",
+      "author": {
+        "name": "Relyon"
+      },
+      "homepage": "https://core.getrelyon.com",
+      "repository": "https://github.com/relyon-payments/relyon-core",
+      "license": "MIT",
+      "logo": "relyon-core-512.png",
+      "skills": "./skills",
+      "mcpServers": "./mcp.json"
+    }
+  ]
+}

@@ -13,6 +13,38 @@ Live payments support human buyers and agents in all integrations after
 staff approval and processor onboarding, with existing safety checks.
 Pricing coming soon.
 
+Current packages: **@relyon/kit 1.1.3** and **@relyon/store-kit 0.2.3**.
+
+## Core MCP
+
+Connect a supported client to Relyon Core's remote MCP server. No API key or local
+server command belongs in the client configuration:
+
+```json
+{
+  "mcpServers": {
+    "relyon": {
+      "type": "http",
+      "url": "https://core.getrelyon.com/mcp"
+    }
+  }
+}
+```
+
+Authenticate in the browser when the client connects, then choose the intended Relyon
+workspace and project space. See the [Core MCP documentation](https://core.getrelyon.com/docs/mcp).
+
+- **Claude Code:** use the plugin commands below; the plugin includes this MCP configuration and an
+  [installation guide](https://github.com/relyon-payments/relyon-core/blob/main/plugins/relyon/README.md).
+- **Cursor:** install the native plugin from this repository's root `.cursor-plugin` manifests. Its top-level
+  skills and the remote server in `mcp.json` load together.
+- **Kiro:** this repository root is an Agent Plugins 1.1.0-compatible power. Add the repository as a power;
+  `plugin.json`, `mcp.json`, and the top-level skills provide the integration without a legacy `POWER.md`.
+- **Gemini CLI:** run `gemini extensions install https://github.com/relyon-payments/relyon-core`.
+  Repository owners preparing a listing must also add the required `gemini-cli-extension` GitHub topic for
+  extension discovery; adding that topic is a separate repository-metadata step, not part of installation.
+- **Cline:** follow the concise [remote installation and troubleshooting guide](https://github.com/relyon-payments/relyon-core/blob/main/llms-install.md).
+
 ## Optional shopping pages
 
 Build an AI-ready online store with any coding agent. Start in your app's directory:
@@ -23,7 +55,7 @@ npx @relyon/store-kit@latest init
 
 [Relyon](https://core.getrelyon.com) payments and AI-agent commerce for a store app, in one npm
 package: [`@relyon/store-kit`](https://www.npmjs.com/package/@relyon/store-kit) version
-`0.2.0`, plus seven skills covering payments, products and optional shopping pages on the
+`0.2.3`, plus seven skills covering payments, products and optional shopping pages on the
 store's **own** server and domain.
 
 ## Start here
@@ -45,7 +77,7 @@ Build my store: <your store idea>. Use Relyon Core: run npx @relyon/store-kit@la
 
 `npx @relyon/store-kit init` runs in the app's directory and:
 
-- adds `@relyon/store-kit@0.2.0` (exact version) with the app's package manager,
+- adds `@relyon/store-kit@0.2.3` (exact version) with the app's package manager,
   picked from its lockfile (npm, pnpm, Yarn or Bun), and creates a minimal private `package.json`
   if there is none;
 - copies the bundled skills to `.agents/skills` (Codex, Replit Agent, OpenCode), `.claude/skills`
@@ -182,7 +214,7 @@ do not guess a latest version. Respect package-age holds without changing settin
 
 These seven kit rules are identical in every Relyon skill. They apply only to the shopping-pages integration, never to payments-only apps.
 
-1. Install `@relyon/store-kit@0.2.0` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
+1. Install `@relyon/store-kit@0.2.3` from npm and mount its handlers on the app's own server (Express `@relyon/store-kit/express`, Next.js `@relyon/store-kit/next`, Hono `@relyon/store-kit/hono`).
 2. Catalog, cart and pricing stay in the app: the app owns `listProducts`, `getProduct`, `priceCart` and `createOrder`. Relyon never prices a cart. It charges exactly the final amount the store sends.
 3. Checkout runs on the store's own domain. The only Relyon element in the shopper's browser is the card fields component. Card numbers never touch the app's code, server or logs.
 4. The app calls Relyon only from its server, and only for payment, agent verification, fraud and limits, and recording.
@@ -332,13 +364,13 @@ which is a runtime dependency.
 ## Install
 
 ```sh
-npm install @relyon/store-kit@0.2.0
+npm install @relyon/store-kit@0.2.3
 ```
 
-(or `pnpm add`, `yarn add`, `bun add` with the same specifier; Deno: `npm:@relyon/store-kit@0.2.0`).
+(or `pnpm add`, `yarn add`, `bun add` with the same specifier; Deno: `npm:@relyon/store-kit@0.2.3`).
 
 In a pnpm workspace, add it to the package that runs the store's server (`pnpm --filter <server
-package> add --save-exact @relyon/store-kit@0.2.0`), never the workspace root;
+package> add --save-exact @relyon/store-kit@0.2.3`), never the workspace root;
 `npx @relyon/store-kit init` does this when the workspace has one server package and otherwise
 prints that command. If a minimum release age policy holds back a new version, wait or exempt only
 `@relyon/store-kit`.
@@ -1609,8 +1641,13 @@ Failing closed:
 - API contract (OpenAPI 3.1): https://core.getrelyon.com/v1/openapi.yaml
 - The contract download and CLI downloads use the service origin, not the API base.
 - Relyon: https://core.getrelyon.com
+- MCP documentation: https://core.getrelyon.com/docs/mcp
+- Privacy: https://core.getrelyon.com/legal/privacy
+- Terms: https://core.getrelyon.com/legal/terms
 - Source and issues: https://github.com/relyon-payments/relyon-core. Changes are listed in the npm
   package's `CHANGELOG.md`.
+
+Relyon, 120 Donelson Pike, Suite 202, Nashville, TN 37214, USA.
 
 ## License
 

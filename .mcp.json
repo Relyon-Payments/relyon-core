@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "relyon": {
+      "type": "http",
+      "url": "https://core.getrelyon.com/mcp"
+    }
+  }
+}

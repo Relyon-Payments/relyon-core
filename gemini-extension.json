@@ -1,0 +1,10 @@
+{
+  "name": "relyon-core",
+  "version": "0.1.124",
+  "description": "Relyon skills for coding agents: store-first payments and agent commerce with @relyon/store-kit on the app's own server.",
+  "mcpServers": {
+    "relyon": {
+      "httpUrl": "https://core.getrelyon.com/mcp"
+    }
+  }
+}
