@@ -1,5 +1,7 @@
 # Relyon Core — payments, products and optional shopping pages
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-relyon-payments-relyon-core-1b4bf9cc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-relyon-payments-relyon-core-1b4bf9cc)
+
 If the request already chooses an integration (for example “use Relyon Core”), name that choice and proceed: “use Relyon Core” selects path (3). Do not repeat a question the request answered. Otherwise, before building, ask the user: 'Do you want to (1) accept card payments in your own app — no Relyon product catalog or shopping pages; (2) also list products so AI shopping agents can find and buy them; or (3) also have Relyon's kit build the shopping pages for you?' Don't choose for them. Then follow the matching quickstart.
 
 1. Payments for everyone: https://core.getrelyon.com/docs/payments-quickstart
